@@ -85,15 +85,9 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Divider & Copyright */}
-        <div className="mt-12 flex flex-col items-center justify-between border-t border-zinc-900 pt-8 text-center md:flex-row md:text-left">
+        <div className="mt-12 border-t border-zinc-900 pt-8 text-center">
           <p className="text-xs text-zinc-600">
             &copy; {new Date().getFullYear()} LR Estética Automotiva. Todos os direitos reservados.
-          </p>
-          <p className="mt-4 text-xs text-zinc-600 md:mt-0">
-            Desenvolvido por{' '}
-            <span className="font-semibold text-zinc-500 hover:text-gold-main transition-colors">
-              Inácio Pimenta
-            </span>
           </p>
         </div>
       </div>
