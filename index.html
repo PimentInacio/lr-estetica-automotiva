@@ -1,10 +1,10 @@
-<!doctype html>
-<html lang="pt-BR" class="dark">
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
     <!-- SEO Meta Tags -->
     <title>LR Estética Automotiva | Seu carro novo de novo</title>
     <meta name="description" content="Estética automotiva com limpeza completa, limpeza detalhada e lavagem dos estofados. Agende seu horário com a LR pelo WhatsApp e sinta a sensação de um carro novo de novo." />
@@ -16,16 +16,933 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="LR Estética Automotiva | Seu carro novo de novo" />
     <meta property="og:description" content="Cuidado nos mínimos detalhes para seu veículo. Limpeza completa, detalhada e higienização de estofados." />
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="./assets/images/hero_car.png" />
     <meta property="og:url" content="https://lrestetica.com.br" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'gold-main': '#C9A35A',
+              'gold-glow': '#F4D27A',
+              'dark-bg': '#080808',
+              'dark-card': '#111111',
+              'dark-border': '#1C1C1C',
+              'white-premium': '#F5F5F5',
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              display: ['Playfair Display', 'serif'],
+            },
+            aspectRatio: {
+              '4/3': '4 / 3',
+              '16/10': '16 / 10',
+            }
+          }
+        }
+      }
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="./styles.css" />
+
+    <!-- Main JavaScript -->
+    <script src="./main.js" defer></script>
   </head>
   <body class="bg-dark-bg text-white-premium antialiased selection:bg-gold-main selection:text-dark-bg">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+
+    <!-- Header Navigation -->
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-40 bg-transparent py-6 transition-all duration-300">
+      <div class="mx-auto flex max-w-7xl items-center justify-between px-6">
+        
+        <!-- Logo / Text Brand -->
+        <a href="#inicio" class="group flex flex-col gap-0">
+          <div class="font-display text-xl font-bold tracking-widest text-white-premium md:text-2xl">
+            <span class="gold-text-gradient">LR</span>
+            <span class="font-light tracking-wide text-white-premium/90"> ESTÉTICA</span>
+          </div>
+          <span class="text-[9px] font-bold tracking-[0.25em] text-zinc-500 uppercase transition-colors group-hover:text-gold-main">
+            Automotiva
+          </span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden items-center gap-8 md:flex">
+          <a href="#inicio" class="text-sm font-medium text-zinc-300 transition-colors hover:text-gold-main">Início</a>
+          <a href="#servicos" class="text-sm font-medium text-zinc-300 transition-colors hover:text-gold-main">Serviços</a>
+          <a href="#experiencia" class="text-sm font-medium text-zinc-300 transition-colors hover:text-gold-main">Diferenciais</a>
+          <a href="#avaliacoes" class="text-sm font-medium text-zinc-300 transition-colors hover:text-gold-main">Avaliações</a>
+        </nav>
+
+        <!-- Desktop Action Button -->
+        <div class="hidden md:block">
+          <button
+            data-open-whatsapp
+            type="button"
+            className="flex items-center gap-2 rounded-full border border-gold-main/40 bg-gold-main/5 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-gold-main transition-all hover:bg-gold-main hover:text-dark-bg hover:shadow-[0_0_15px_rgba(201,163,90,0.3)] active:scale-95 flex items-center gap-2"
+            class="flex items-center gap-2 rounded-full border border-gold-main/40 bg-gold-main/5 px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-gold-main transition-all hover:bg-gold-main hover:text-dark-bg hover:shadow-[0_0_15px_rgba(201,163,90,0.3)] active:scale-95"
+          >
+            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+            Agendar agora
+          </button>
+        </div>
+
+        <!-- Mobile Menu Trigger -->
+        <button
+          id="mobile-menu-btn"
+          aria-label="Abrir menu"
+          type="button"
+          class="rounded-lg border border-dark-border bg-dark-card p-2 text-zinc-300 transition-colors hover:border-gold-main/20 hover:text-gold-main md:hidden"
+        >
+          <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
+          <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Drawer Navigation -->
+      <div
+        id="mobile-menu-drawer"
+        class="hidden absolute inset-x-0 top-full z-30 border-b border-gold-main/10 bg-dark-bg/95 p-6 shadow-2xl backdrop-blur-lg md:hidden"
+      >
+        <nav class="flex flex-col gap-4">
+          <a href="#inicio" class="rounded-lg bg-zinc-950/40 px-4 py-3 text-base font-medium text-zinc-300 transition-colors hover:text-gold-main active:bg-zinc-900/60">Início</a>
+          <a href="#servicos" class="rounded-lg bg-zinc-950/40 px-4 py-3 text-base font-medium text-zinc-300 transition-colors hover:text-gold-main active:bg-zinc-900/60">Serviços</a>
+          <a href="#experiencia" class="rounded-lg bg-zinc-950/40 px-4 py-3 text-base font-medium text-zinc-300 transition-colors hover:text-gold-main active:bg-zinc-900/60">Diferenciais</a>
+          <a href="#avaliacoes" class="rounded-lg bg-zinc-950/40 px-4 py-3 text-base font-medium text-zinc-300 transition-colors hover:text-gold-main active:bg-zinc-900/60">Avaliações</a>
+          
+          <button
+            data-open-whatsapp
+            type="button"
+            class="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-gold-main py-3.5 text-center text-sm font-semibold uppercase tracking-wider text-dark-bg active:scale-[0.98]"
+          >
+            <i data-lucide="calendar" class="w-4 h-4"></i>
+            Agendar agora
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+      <!-- Hero Section -->
+      <section id="inicio" class="relative flex min-h-screen flex-col justify-center overflow-hidden bg-dark-bg pt-24 md:pt-32">
+        <!-- Ambient Golden Light Glows -->
+        <div class="absolute top-20 right-0 h-[400px] w-[400px] rounded-full bg-gold-main/5 blur-[120px]"></div>
+        <div class="absolute bottom-20 left-10 h-[300px] w-[300px] rounded-full bg-gold-main/5 blur-[100px]"></div>
+
+        <div class="mx-auto w-full max-w-7xl px-6 py-12 md:py-20">
+          <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
+            
+            <!-- Left Column: Headline & Action Buttons -->
+            <div class="z-10 flex flex-col text-center lg:col-span-7 lg:text-left reveal-fade-up">
+              <div class="space-y-6">
+                <h1 class="font-display text-4xl font-extrabold tracking-tight text-white-premium md:text-6xl lg:text-7xl leading-tight">
+                  Seu carro <br class="hidden md:inline" />
+                  <span class="gold-text-gradient font-bold italic">novo de novo.</span>
+                </h1>
+                
+                <p class="mx-auto max-w-lg text-base leading-relaxed text-zinc-300 md:text-lg lg:mx-0 lg:max-w-md">
+                  Estética automotiva com cuidado em cada detalhe para deixar seu veículo limpo, renovado e impecável.
+                </p>
+              </div>
+
+              <!-- CTAs -->
+              <div class="mt-8 flex flex-col items-center gap-4 sm:flex-row sm:justify-center lg:justify-start">
+                <button
+                  data-open-whatsapp
+                  type="button"
+                  class="flex w-full items-center justify-center gap-2.5 rounded-full bg-gold-main px-8 py-4 text-sm font-semibold uppercase tracking-wider text-dark-bg shadow-xl transition-all hover:bg-gold-glow hover:shadow-gold-main/20 active:scale-95 sm:w-auto"
+                >
+                  <i data-lucide="message-square" class="w-4 h-4 fill-dark-bg"></i>
+                  Agendar pelo WhatsApp
+                </button>
+                
+                <a
+                  href="#servicos"
+                  class="flex w-full items-center justify-center gap-2 rounded-full border border-zinc-800 bg-zinc-950/40 px-8 py-4 text-sm font-semibold uppercase tracking-wider text-zinc-300 transition-all hover:border-gold-main/30 hover:text-white-premium active:scale-95 sm:w-auto"
+                >
+                  Ver serviços
+                  <i data-lucide="arrow-down" class="w-4 h-4 text-zinc-500 animate-bounce"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Car Render -->
+            <div class="relative flex justify-center lg:col-span-5 reveal-scale">
+              <div class="relative w-full max-w-[500px] lg:max-w-none">
+                <!-- Gold backlight reflection behind car -->
+                <div class="absolute inset-0 -z-10 bg-radial from-gold-main/15 to-transparent blur-3xl"></div>
+                
+                <img
+                  src="./assets/images/hero_car.png"
+                  alt="Carro Sedan Premium em estúdio de detalhamento da LR"
+                  class="h-auto w-full object-contain filter drop-shadow-[0_20px_50px_rgba(201,163,90,0.15)]"
+                  loading="eager"
+                />
+                
+                <!-- Radial shadow ground reflection -->
+                <div class="mx-auto -mt-6 h-6 w-[85%] rounded-full bg-black/80 blur-md"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Service Badges Row -->
+          <div class="mt-16 border-t border-zinc-900 pt-12 md:mt-24 reveal-fade-up">
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-3">
+              
+              <a href="#servicos" class="group flex items-start gap-4 rounded-2xl border border-gold-main/5 bg-zinc-950/40 p-5 transition-all hover:border-gold-main/20 hover:bg-zinc-900/30">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-main/5 text-gold-main transition-colors group-hover:bg-gold-main/15">
+                  <i data-lucide="compass" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-white-premium group-hover:text-gold-main transition-colors">
+                    Limpeza Completa
+                  </h4>
+                  <p class="text-xs text-zinc-500 mt-1">
+                    Cuidado interno e externo essencial
+                  </p>
+                </div>
+              </a>
+
+              <a href="#servicos" class="group flex items-start gap-4 rounded-2xl border border-gold-main/5 bg-zinc-950/40 p-5 transition-all hover:border-gold-main/20 hover:bg-zinc-900/30">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-main/5 text-gold-main transition-colors group-hover:bg-gold-main/15">
+                  <i data-lucide="sparkles" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-white-premium group-hover:text-gold-main transition-colors">
+                    Limpeza Detalhada
+                  </h4>
+                  <p class="text-xs text-zinc-500 mt-1">
+                    Foco técnico em cada detalhe
+                  </p>
+                </div>
+              </a>
+
+              <a href="#servicos" class="group flex items-start gap-4 rounded-2xl border border-gold-main/5 bg-zinc-950/40 p-5 transition-all hover:border-gold-main/20 hover:bg-zinc-900/30">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold-main/5 text-gold-main transition-colors group-hover:bg-gold-main/15">
+                  <i data-lucide="shield" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold tracking-wide text-white-premium group-hover:text-gold-main transition-colors">
+                    Lavagem dos Estofados
+                  </h4>
+                  <p class="text-xs text-zinc-500 mt-1">
+                    Higienização profunda interna
+                  </p>
+                </div>
+              </a>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Brand Impact Statement Section -->
+      <section class="relative overflow-hidden bg-zinc-950 py-24 md:py-32">
+        <div class="absolute top-0 bottom-0 left-[15%] w-px bg-gradient-to-b from-transparent via-gold-main/10 to-transparent pointer-events-none hidden md:block"></div>
+        <div class="absolute top-0 bottom-0 right-[15%] w-px bg-gradient-to-b from-transparent via-gold-main/10 to-transparent pointer-events-none hidden md:block"></div>
+
+        <div class="relative mx-auto max-w-5xl px-6 text-center">
+          
+          <div class="space-y-4 reveal-fade-up">
+            <div class="mx-auto h-0.5 w-16 bg-gold-main"></div>
+            
+            <h2 class="font-display text-3xl font-extrabold tracking-tight text-white-premium md:text-5xl leading-tight">
+              Detalhes que transformam a <br class="hidden md:inline" />
+              aparência do seu carro.
+            </h2>
+            
+            <p class="mx-auto max-w-2xl text-base text-zinc-400 md:text-lg">
+              Da limpeza ao acabamento, cada etapa é pensada com carinho e precisão técnica para restaurar o brilho e valorizar o seu veículo.
+            </p>
+          </div>
+
+          <!-- Pillars Grid -->
+          <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
+            
+            <div class="group relative rounded-2xl border border-zinc-900 bg-dark-bg/60 p-8 text-center transition-all hover:border-gold-main/20 reveal-fade-up">
+              <div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-gold-main/5 text-gold-main transition-colors group-hover:bg-gold-main/15">
+                <i data-lucide="sparkles" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-bold tracking-wide text-white-premium group-hover:text-gold-main transition-colors">
+                Aparência Renovada
+              </h3>
+              <p class="mt-3 text-sm text-zinc-500 leading-relaxed">
+                Revitalização completa do interior e exterior para devolver o aspecto de carro recém-saído da concessionária.
+              </p>
+            </div>
+
+            <div class="group relative rounded-2xl border border-zinc-900 bg-dark-bg/60 p-8 text-center transition-all hover:border-gold-main/20 reveal-fade-up">
+              <div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-gold-main/5 text-gold-main transition-colors group-hover:bg-gold-main/15">
+                <i data-lucide="trophy" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-bold tracking-wide text-white-premium group-hover:text-gold-main transition-colors">
+                Padrão de Excelência
+              </h3>
+              <p class="mt-3 text-sm text-zinc-500 leading-relaxed">
+                Processo rigoroso e manual de higienização com foco na conservação de longo prazo.
+              </p>
+            </div>
+
+            <div class="group relative rounded-2xl border border-zinc-900 bg-dark-bg/60 p-8 text-center transition-all hover:border-gold-main/20 reveal-fade-up">
+              <div class="mx-auto mb-5 flex h-12 w-12 items-center justify-center rounded-full bg-gold-main/5 text-gold-main transition-colors group-hover:bg-gold-main/15">
+                <i data-lucide="flame" class="w-5 h-5"></i>
+              </div>
+              <h3 class="text-lg font-bold tracking-wide text-white-premium group-hover:text-gold-main transition-colors">
+                Valorização Imediata
+              </h3>
+              <p class="mt-3 text-sm text-zinc-500 leading-relaxed">
+                Um veículo limpo e bem cuidado se destaca no trânsito e retém significativamente mais valor de mercado.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Services Section -->
+      <section id="servicos" class="relative bg-dark-bg py-24 md:py-32">
+        <div class="absolute top-[20%] left-1/2 h-[350px] w-[350px] -translate-x-1/2 rounded-full bg-gold-main/5 blur-[120px]"></div>
+
+        <div class="mx-auto max-w-7xl px-6">
+          
+          <div class="text-center space-y-4 reveal-fade-up">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-main">
+              Serviços Especializados
+            </span>
+            <h2 class="font-display text-3xl font-extrabold tracking-tight text-white-premium md:text-5xl">
+              Cuidados que seu veículo merece.
+            </h2>
+            <p class="mx-auto max-w-2xl text-base text-zinc-400">
+              Executamos processos detalhados com produtos específicos para resgatar e manter a integridade visual do seu veículo.
+            </p>
+          </div>
+
+          <!-- Services Cards Grid -->
+          <div class="mt-16 grid grid-cols-1 gap-8 md:grid-cols-3">
+            
+            <!-- Service Card 1 -->
+            <div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-900 bg-dark-card p-6 transition-all duration-300 hover:border-gold-main/20 hover:shadow-[0_15px_40px_-15px_rgba(201,163,90,0.15)] md:p-8 reveal-fade-up">
+              <div class="absolute top-0 right-0 h-[80px] w-[80px] rounded-bl-full bg-gold-main/[0.02] transition-colors group-hover:bg-gold-main/[0.06]"></div>
+
+              <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-main/5 text-gold-main transition-colors group-hover:bg-gold-main/15">
+                    <i data-lucide="compass" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-display text-xl font-bold tracking-wide text-white-premium group-hover:text-gold-main transition-colors">
+                    Limpeza Completa
+                  </h3>
+                </div>
+
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                  Cuidado interno e externo para devolver ao veículo uma aparência limpa, renovada e bem cuidada.
+                </p>
+
+                <ul class="space-y-2.5 border-t border-zinc-900 pt-6">
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Lavagem externa detalhada</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Limpeza de caixas de rodas</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Aspiração interna profunda</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Higienização de painel e console</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Limpeza de vidros internos e externos</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Aplicação de proteção básica de plásticos e pneus</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="absolute bottom-0 left-0 right-0 h-0.5 scale-x-0 bg-gradient-to-r from-transparent via-gold-main to-transparent transition-transform duration-500 group-hover:scale-x-100"></div>
+            </div>
+
+            <!-- Service Card 2 -->
+            <div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-900 bg-dark-card p-6 transition-all duration-300 hover:border-gold-main/20 hover:shadow-[0_15px_40px_-15px_rgba(201,163,90,0.15)] md:p-8 reveal-fade-up">
+              <div class="absolute top-0 right-0 h-[80px] w-[80px] rounded-bl-full bg-gold-main/[0.02] transition-colors group-hover:bg-gold-main/[0.06]"></div>
+
+              <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-main/5 text-gold-main transition-colors group-hover:bg-gold-main/15">
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-display text-xl font-bold tracking-wide text-white-premium group-hover:text-gold-main transition-colors">
+                    Limpeza Detalhada
+                  </h3>
+                </div>
+
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                  Atenção especial aos detalhes para valorizar cada parte do veículo.
+                </p>
+
+                <ul class="space-y-2.5 border-t border-zinc-900 pt-6">
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Remoção de sujeiras incrustadas em frestas e emblemas</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Limpeza técnica de motor com proteção</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Descontaminação de pintura básica</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Limpeza de cantos de portas e dobradiças</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Revitalização detalhada de plásticos externos e internos</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Acabamento premium de pneus e borrachas</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="absolute bottom-0 left-0 right-0 h-0.5 scale-x-0 bg-gradient-to-r from-transparent via-gold-main to-transparent transition-transform duration-500 group-hover:scale-x-100"></div>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-zinc-900 bg-dark-card p-6 transition-all duration-300 hover:border-gold-main/20 hover:shadow-[0_15px_40px_-15px_rgba(201,163,90,0.15)] md:p-8 reveal-fade-up">
+              <div class="absolute top-0 right-0 h-[80px] w-[80px] rounded-bl-full bg-gold-main/[0.02] transition-colors group-hover:bg-gold-main/[0.06]"></div>
+
+              <div class="space-y-6">
+                <div class="flex items-center gap-4">
+                  <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gold-main/5 text-gold-main transition-colors group-hover:bg-gold-main/15">
+                    <i data-lucide="shield" class="w-5 h-5"></i>
+                  </div>
+                  <h3 class="font-display text-xl font-bold tracking-wide text-white-premium group-hover:text-gold-main transition-colors">
+                    Lavagem dos Estofados
+                  </h3>
+                </div>
+
+                <p class="text-sm text-zinc-400 leading-relaxed">
+                  Limpeza dedicada aos bancos e tecidos para renovar o interior do carro.
+                </p>
+
+                <ul class="space-y-2.5 border-t border-zinc-900 pt-6">
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Extração de manchas de tecidos</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Remoção de odores e ácaros</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Limpeza profunda de bancos (tecido ou couro)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Higienização de carpetes e porta-malas</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Hidratação de bancos de couro (se aplicável)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5 text-xs text-zinc-500">
+                    <span class="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-gold-main/60"></span>
+                    <span>Secagem técnica controlada para evitar mofo</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="absolute bottom-0 left-0 right-0 h-0.5 scale-x-0 bg-gradient-to-r from-transparent via-gold-main to-transparent transition-transform duration-500 group-hover:scale-x-100"></div>
+            </div>
+
+          </div>
+
+          <!-- Budget Disclaimer Card -->
+          <div class="mt-16 flex flex-col items-center justify-between gap-6 rounded-2xl border border-gold-main/10 bg-zinc-950/40 p-6 text-center md:flex-row md:p-8 md:text-left reveal-fade-up">
+            <div class="flex flex-col items-center gap-4 md:flex-row md:text-left">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold-main/10 text-gold-main">
+                <i data-lucide="alert-circle" class="w-5 h-5"></i>
+              </div>
+              <div class="space-y-1">
+                <h4 class="text-sm font-semibold tracking-wide text-white-premium">
+                  Precisa de um orçamento personalizado?
+                </h4>
+                <p class="text-xs text-zinc-500 max-w-xl">
+                  O valor de cada serviço varia de acordo com o tamanho e estado de conservação do veículo. Fale conosco para alinhar a melhor solução.
+                </p>
+              </div>
+            </div>
+            
+            <button
+              data-open-whatsapp
+              type="button"
+              class="w-full rounded-full bg-gold-main px-6 py-3 text-center text-xs font-semibold uppercase tracking-wider text-dark-bg transition-all hover:bg-gold-glow active:scale-[0.97] md:w-auto"
+            >
+              Consultar via WhatsApp
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section id="experiencia" class="relative bg-zinc-950 py-24 md:py-32">
+        <div class="absolute right-0 top-1/3 h-[300px] w-[300px] rounded-full bg-gold-main/5 blur-[120px]"></div>
+
+        <div class="mx-auto max-w-7xl px-6">
+          <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-2">
+            
+            <!-- Left Block: Narrative -->
+            <div class="space-y-6 reveal-fade-left">
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-main">
+                Experiência LR
+              </span>
+              <h2 class="font-display text-3xl font-extrabold tracking-tight text-white-premium md:text-5xl leading-tight">
+                Cuidado em cada detalhe.
+              </h2>
+              <p class="text-base leading-relaxed text-zinc-400 md:text-lg">
+                Na LR Estética Automotiva, acreditamos que a limpeza vai muito além da estética. Cada veículo é tratado com respeito e atenção dedicada para recuperar a agradável sensação de carro limpo, bem cuidado e valorizado.
+              </p>
+              
+              <div class="border-l-2 border-gold-main/40 pl-4 py-1">
+                <p class="text-sm italic text-zinc-500">
+                  "Não trabalhamos com pressa. Focamos no acabamento ideal para devolver a você o prazer de dirigir um carro novo de novo."
+                </p>
+              </div>
+            </div>
+
+            <!-- Right Block: Trust Points Grid -->
+            <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 reveal-fade-right">
+              
+              <div class="rounded-xl border border-zinc-900 bg-dark-bg p-6 transition-colors hover:border-gold-main/10">
+                <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-main/5 text-gold-main">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-bold tracking-wide text-white-premium">
+                  Hora Marcada
+                </h3>
+                <p class="mt-2 text-xs text-zinc-500 leading-relaxed">
+                  Atendimento pontual com agendamento prévio, garantindo que seu veículo receba atenção exclusiva no tempo certo.
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-zinc-900 bg-dark-bg p-6 transition-colors hover:border-gold-main/10">
+                <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-main/5 text-gold-main">
+                  <i data-lucide="shield-check" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-bold tracking-wide text-white-premium">
+                  Cuidado Focado
+                </h3>
+                <p class="mt-2 text-xs text-zinc-500 leading-relaxed">
+                  Processo minucioso que atinge desde frestas de painéis até as partes externas menos visíveis.
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-zinc-900 bg-dark-bg p-6 transition-colors hover:border-gold-main/10">
+                <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-main/5 text-gold-main">
+                  <i data-lucide="spray-can" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-bold tracking-wide text-white-premium">
+                  Produtos de Linha
+                </h3>
+                <p class="mt-2 text-xs text-zinc-500 leading-relaxed">
+                  Uso exclusivo de limpadores e condicionadores específicos para superfícies automotivas, evitando danos aos materiais.
+                </p>
+              </div>
+
+              <div class="rounded-xl border border-zinc-900 bg-dark-bg p-6 transition-colors hover:border-gold-main/10">
+                <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-gold-main/5 text-gold-main">
+                  <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                </div>
+                <h3 class="text-base font-bold tracking-wide text-white-premium">
+                  Resultado Profissional
+                </h3>
+                <p class="mt-2 text-xs text-zinc-500 leading-relaxed">
+                  Entrega de um carro limpo, com acabamento seco, agradável ao toque e com aroma suave de renovação.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+
+      <!-- Customer Reviews Section -->
+      <section id="avaliacoes" class="relative bg-zinc-950 py-24 md:py-32">
+        <div class="absolute right-10 bottom-10 h-[300px] w-[300px] rounded-full bg-gold-main/5 blur-[120px] pointer-events-none"></div>
+
+        <div class="mx-auto max-w-7xl px-6">
+          
+          <div class="text-center space-y-4 reveal-fade-up">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-gold-main">
+              Depoimentos
+            </span>
+            <h2 class="font-display text-3xl font-extrabold tracking-tight text-white-premium md:text-5xl">
+              Clientes que confiaram na LR
+            </h2>
+            <p class="mx-auto max-w-2xl text-base text-zinc-400">
+              Mais do que limpar veículos, nosso compromisso é entregar cuidado, atenção e resultado em cada detalhe.
+            </p>
+          </div>
+
+          <!-- Reviews Cards Grid / Horizontal Scroll on Mobile -->
+          <div class="mt-16 -mx-6 flex gap-6 overflow-x-auto px-6 pb-6 snap-x snap-mandatory scroll-smooth md:mx-0 md:grid md:grid-cols-3 md:overflow-visible md:p-0 md:pb-0 reveal-fade-up">
+            
+            <!-- Review 1 -->
+            <div class="w-[85vw] shrink-0 snap-center snap-always md:w-auto">
+              <div class="flex h-full flex-col justify-between rounded-2xl border border-zinc-900 bg-dark-card p-6 transition-colors hover:border-gold-main/20 md:p-8">
+                <div class="space-y-4">
+                  <div class="flex items-center gap-1">
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                  </div>
+                  <p class="text-sm text-zinc-300 leading-relaxed italic">
+                    "Serviço impecável. Levei meu carro com o motor bastante sujo e marcas de chuva ácida. O nível de detalhe na limpeza superou minhas expectativas. Recomendo muito!"
+                  </p>
+                </div>
+                <div class="mt-8 border-t border-zinc-950 pt-4 flex items-center justify-between">
+                  <div>
+                    <div class="text-sm font-bold text-white-premium">Mateus Oliveira</div>
+                    <div class="text-xs text-gold-main/80 mt-0.5">Limpeza Detalhada</div>
+                  </div>
+                  <span class="text-[10px] text-zinc-500">Há 1 semana</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 2 -->
+            <div class="w-[85vw] shrink-0 snap-center snap-always md:w-auto">
+              <div class="flex h-full flex-col justify-between rounded-2xl border border-zinc-900 bg-dark-card p-6 transition-colors hover:border-gold-main/20 md:p-8">
+                <div class="space-y-4">
+                  <div class="flex items-center gap-1">
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                  </div>
+                  <p class="text-sm text-zinc-300 leading-relaxed italic">
+                    "Fiz a lavagem dos estofados e o interior do carro voltou a ter cheiro de novo. Removeram manchas antigas dos bancos de tecido que eu achava que não sairiam mais."
+                  </p>
+                </div>
+                <div class="mt-8 border-t border-zinc-950 pt-4 flex items-center justify-between">
+                  <div>
+                    <div class="text-sm font-bold text-white-premium">Carolina Santos</div>
+                    <div class="text-xs text-gold-main/80 mt-0.5">Lavagem dos Estofados</div>
+                  </div>
+                  <span class="text-[10px] text-zinc-500">Há 2 semanas</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Review 3 -->
+            <div class="w-[85vw] shrink-0 snap-center snap-always md:w-auto">
+              <div class="flex h-full flex-col justify-between rounded-2xl border border-zinc-900 bg-dark-card p-6 transition-colors hover:border-gold-main/20 md:p-8">
+                <div class="space-y-4">
+                  <div class="flex items-center gap-1">
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                    <i data-lucide="star" class="w-4 h-4 fill-gold-main text-gold-main"></i>
+                  </div>
+                  <p class="text-sm text-zinc-300 leading-relaxed italic">
+                    "Atendimento pontual e serviço muito caprichado. O carro foi entregue no horário combinado e extremamente limpo, tanto por fora quanto por dentro. Excelente custo-benefício."
+                  </p>
+                </div>
+                <div class="mt-8 border-t border-zinc-950 pt-4 flex items-center justify-between">
+                  <div>
+                    <div class="text-sm font-bold text-white-premium">Gabriel Souza</div>
+                    <div class="text-xs text-gold-main/80 mt-0.5">Limpeza Completa</div>
+                  </div>
+                  <span class="text-[10px] text-zinc-500">Há 3 semanas</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="mt-12 text-center">
+            <p class="text-[10px] text-zinc-600">
+              * Avaliações temporárias ilustrativas para fins de demonstração do layout.
+            </p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- Final CTA Section -->
+      <section class="relative overflow-hidden bg-dark-bg py-24 md:py-32">
+        <div class="absolute inset-0 bg-radial from-gold-main/10 via-transparent to-transparent opacity-60 pointer-events-none"></div>
+
+        <div class="mx-auto max-w-5xl px-6">
+          <div class="relative overflow-hidden rounded-3xl border border-gold-main/20 bg-zinc-950 px-8 py-16 text-center shadow-2xl md:px-16 md:py-20 reveal-scale">
+            <div class="absolute inset-0 bg-gradient-to-br from-gold-main/[0.02] to-transparent pointer-events-none"></div>
+            <div class="absolute -top-24 -left-24 h-48 w-48 rounded-full bg-gold-main/5 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-24 -right-24 h-48 w-48 rounded-full bg-gold-main/5 blur-3xl pointer-events-none"></div>
+
+            <div class="relative z-10 space-y-8">
+              <div class="space-y-4">
+                <span class="inline-flex items-center gap-2 rounded-full border border-gold-main/20 bg-gold-main/5 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-gold-main">
+                  <i data-lucide="calendar" class="w-3 h-3"></i>
+                  Agendas Abertas
+                </span>
+                
+                <h2 class="font-display text-3xl font-extrabold tracking-tight text-white-premium md:text-5xl max-w-2xl mx-auto leading-tight">
+                  Pronto para deixar seu carro <br class="hidden sm:inline" />
+                  <span class="gold-text-gradient italic">impecável</span> essa semana?
+                </h2>
+                
+                <p class="mx-auto max-w-md text-sm text-zinc-400 md:text-base">
+                  Fale com a LR Estética Automotiva, tire suas dúvidas e agende seu horário pelo WhatsApp.
+                </p>
+              </div>
+
+              <div class="flex justify-center">
+                <button
+                  data-open-whatsapp
+                  type="button"
+                  class="group flex w-full items-center justify-center gap-2.5 rounded-full bg-gold-main px-10 py-4.5 text-sm font-semibold uppercase tracking-wider text-dark-bg shadow-xl transition-all hover:bg-gold-glow hover:scale-[1.02] hover:shadow-gold-main/25 active:scale-98 sm:w-auto"
+                >
+                  <i data-lucide="message-square" class="w-4.5 h-4.5 fill-dark-bg transition-transform group-hover:scale-110"></i>
+                  Agendar pelo WhatsApp
+                </button>
+              </div>
+
+              <div class="border-t border-zinc-900/60 pt-8 text-center text-xs text-zinc-500">
+                <span>LR Estética Automotiva — "Seu carro novo de novo."</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative border-t border-gold-main/10 bg-zinc-950 pt-16 pb-8">
+      <div class="light-beam bottom-0 left-1/2 -translate-x-1/2"></div>
+
+      <div class="mx-auto max-w-7xl px-6">
+        <div class="grid grid-cols-1 gap-10 md:grid-cols-4">
+          
+          <!-- Brand Info -->
+          <div class="space-y-4 md:col-span-2">
+            <a href="#inicio" class="flex flex-col">
+              <span class="font-display text-2xl font-bold tracking-widest text-white-premium">
+                <span class="gold-text-gradient">LR</span>
+                <span class="font-light tracking-wide text-white-premium/90"> ESTÉTICA</span>
+              </span>
+              <span class="text-[10px] font-bold tracking-[0.25em] text-zinc-500 uppercase">
+                Automotiva
+              </span>
+            </a>
+            <p class="max-w-xs font-display text-base italic text-zinc-400">
+              “Seu carro novo de novo.”
+            </p>
+            <p class="max-w-sm text-sm text-zinc-500">
+              Cuidado artesanal, produtos de alto desempenho e dedicação nos mínimos detalhes para valorizar o seu patrimônio.
+            </p>
+          </div>
+
+          <!-- Navigation Links -->
+          <div class="space-y-4">
+            <h4 class="text-sm font-semibold uppercase tracking-wider text-gold-main">
+              Navegação
+            </h4>
+            <ul class="space-y-2">
+              <li><a href="#inicio" class="text-sm text-zinc-400 transition-colors hover:text-white-premium">Início</a></li>
+              <li><a href="#servicos" class="text-sm text-zinc-400 transition-colors hover:text-white-premium">Serviços</a></li>
+              <li><a href="#experiencia" class="text-sm text-zinc-400 transition-colors hover:text-white-premium">Diferenciais</a></li>
+              <li><a href="#avaliacoes" class="text-sm text-zinc-400 transition-colors hover:text-white-premium">Avaliações</a></li>
+            </ul>
+          </div>
+
+          <!-- Contact Details -->
+          <div class="space-y-4">
+            <h4 class="text-sm font-semibold uppercase tracking-wider text-gold-main">
+              Contato
+            </h4>
+            <div class="space-y-3">
+              <div class="flex items-start gap-3">
+                <i data-lucide="phone" class="w-4 h-4 mt-1 text-gold-main"></i>
+                <div class="space-y-1">
+                  <p class="text-xs text-zinc-500">Agendamentos WhatsApp:</p>
+                  <p class="text-sm font-medium text-zinc-300">
+                    Leonir: <span class="text-white-premium">(32) 99939-1337</span>
+                  </p>
+                  <p class="text-sm font-medium text-zinc-300">
+                    Ramon: <span class="text-white-premium">(32) 99923-2156</span>
+                  </p>
+                </div>
+              </div>
+              <div class="flex items-center gap-3">
+                <i data-lucide="map-pin" class="w-4 h-4 text-gold-main"></i>
+                <div class="text-sm text-zinc-400">
+                  <span>Atendimento com hora marcada</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="mt-12 border-t border-zinc-900 pt-8 text-center">
+          <p class="text-xs text-zinc-600">
+            &copy; 2026 LR Estética Automotiva. Todos os direitos reservados.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WhatsApp Floating Button -->
+    <button
+      id="whatsapp-float-btn"
+      type="button"
+      aria-label="Abrir opções de agendamento por WhatsApp"
+      class="fixed bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full border border-gold-main/30 bg-dark-card text-gold-main shadow-2xl transition-all duration-300 hover:scale-105 hover:border-gold-glow active:scale-95 md:bottom-8 md:right-8"
+    >
+      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-gold-main/20 opacity-75"></span>
+      <div class="relative flex h-full w-full items-center justify-center rounded-full bg-gradient-to-tr from-dark-card to-zinc-900 text-gold-main shadow-inner">
+        <i data-lucide="message-circle" class="w-6.5 h-6.5 fill-gold-main/10 text-gold-main"></i>
+      </div>
+    </button>
+
+    <!-- WhatsApp Contact Dialog / Modal (Single clean scrollbar user preference) -->
+    <div
+      id="whatsapp-modal"
+      class="hidden fixed inset-0 z-50 items-end justify-center md:items-end md:justify-end md:p-6"
+    >
+      <!-- Modal Overlay Background -->
+      <div
+        id="whatsapp-modal-overlay"
+        class="absolute inset-0 bg-black/60 backdrop-blur-xs opacity-0 transition-opacity duration-300"
+      ></div>
+
+      <!-- Popup Container Card -->
+      <div
+        id="whatsapp-popup-card"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Escolha um profissional para agendamento"
+        class="relative w-full translate-y-full opacity-0 rounded-t-3xl border-t border-gold-main/20 bg-dark-card p-6 pb-9 shadow-2xl transition-all duration-300 ease-out md:mb-20 md:mr-4 md:w-96 md:rounded-2xl md:border md:pb-6 max-h-[90vh] overflow-y-auto"
+      >
+        <!-- Top Indicator for Mobile Sheet -->
+        <div class="mx-auto mb-4 h-1 w-12 rounded-full bg-dark-border md:hidden"></div>
+
+        <!-- Header -->
+        <div class="mb-5 flex items-center justify-between">
+          <div>
+            <h3 class="font-display text-xl font-bold tracking-wide text-white-premium">
+              Agende seu Horário
+            </h3>
+            <p class="text-xs text-zinc-400">
+              Escolha com quem deseja falar no WhatsApp:
+            </p>
+          </div>
+          <button
+            id="close-whatsapp-modal"
+            type="button"
+            aria-label="Fechar popup"
+            class="rounded-full border border-dark-border bg-dark-bg p-2 text-zinc-400 transition-colors hover:border-gold-main/30 hover:text-gold-main"
+          >
+            <i data-lucide="x" class="w-4.5 h-4.5"></i>
+          </button>
+        </div>
+
+        <!-- Contact Options -->
+        <div class="space-y-3">
+          
+          <!-- Leonir Contact -->
+          <a
+            href="https://wa.me/5532999391337?text=Ol%C3%A1%2C%20Leonir!%20Vim%20pelo%20site%20da%20LR%20Est%C3%A9tica%20Automotiva%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between rounded-xl border border-dark-border bg-dark-bg p-4 transition-all hover:border-gold-main/40 hover:bg-zinc-900/40"
+          >
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gold-main/10 text-gold-main transition-colors group-hover:bg-gold-main/20">
+                <i data-lucide="user" class="w-4.5 h-4.5"></i>
+              </div>
+              <div>
+                <div class="font-medium text-white-premium transition-colors group-hover:text-gold-main">
+                  Leonir
+                </div>
+                <div class="text-xs text-zinc-500">(32) 99939-1337</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-gold-main opacity-80 transition-opacity group-hover:opacity-100">
+              Conectar
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+            </div>
+          </a>
+
+          <!-- Ramon Contact -->
+          <a
+            href="https://wa.me/5532999232156?text=Ol%C3%A1%2C%20Ramon!%20Vim%20pelo%20site%20da%20LR%20Est%C3%A9tica%20Automotiva%20e%20quero%20agendar%20um%20hor%C3%A1rio."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group flex items-center justify-between rounded-xl border border-dark-border bg-dark-bg p-4 transition-all hover:border-gold-main/40 hover:bg-zinc-900/40"
+          >
+            <div class="flex items-center gap-3">
+              <div class="flex h-10 w-10 items-center justify-center rounded-full bg-gold-main/10 text-gold-main transition-colors group-hover:bg-gold-main/20">
+                <i data-lucide="user" class="w-4.5 h-4.5"></i>
+              </div>
+              <div>
+                <div class="font-medium text-white-premium transition-colors group-hover:text-gold-main">
+                  Ramon
+                </div>
+                <div class="text-xs text-zinc-500">(32) 99923-2156</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 text-xs font-semibold text-gold-main opacity-80 transition-opacity group-hover:opacity-100">
+              Conectar
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
+            </div>
+          </a>
+
+        </div>
+
+        <!-- Safety / Information Badge -->
+        <div class="mt-4 flex items-center justify-center gap-2 text-center text-[10px] text-zinc-500">
+          <i data-lucide="message-square" class="w-3 h-3 text-gold-main/60"></i>
+          <span>Resposta média em até 15 minutos</span>
+        </div>
+      </div>
+    </div>
+
   </body>
 </html>
